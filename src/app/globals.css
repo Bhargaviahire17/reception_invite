@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+@theme inline {
+  /* Colors */
+  --color-olive: #858575;
+  --color-sand: #e5cbb9;
+  --color-rose: #b98583;
+  --color-plum: #68434d;
+  --color-taupe: #b59a83;
+  --color-antique-gold: #c6a46a;
+  --color-warm-ivory: #f7efe4;
+  /* Hero palette */
+  --color-champagne: #E8D2B5;
+  --color-gold: #B88A35;
+  --color-burgundy: #642D3D;
+  --color-maroon: #7B414B;
+  --color-dark-brown: #49342C;
+
+  /* Font families */
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-body: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-devanagari: var(--font-devanagari), "Noto Serif Devanagari", serif;
+}
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --olive: #858575;
+  --sand: #e5cbb9;
+  --rose: #b98583;
+  --plum: #68434d;
+  --taupe: #b59a83;
+  --antique-gold: #c6a46a;
+  --warm-ivory: #f7efe4;
+  --champagne: #E8D2B5;
+  --gold: #B88A35;
+  --burgundy: #642D3D;
+  --maroon: #7B414B;
+  --dark-brown: #49342C;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--warm-ivory);
+  color: var(--plum);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--sand);
+  color: var(--plum);
+}
+
+/* ─── Typography Utilities ───────────────────────────────────────────────── */
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* ─── Decorative Border Utilities ────────────────────────────────────────── */
+.border-ornamental {
+  border: 1px solid var(--antique-gold);
+  border-image: none;
+}
+
+.border-ornamental-double {
+  border: 2px double var(--antique-gold);
+}
+
+/* ─── Background Utilities ───────────────────────────────────────────────── */
+.bg-warm-ivory {
+  background-color: var(--warm-ivory);
+}
+
+.bg-sand-light {
+  background-color: color-mix(in srgb, var(--sand) 30%, var(--warm-ivory));
+}
+
+.wedding-section-separator {
+  height: 20px;
+}
+
+.countdown-number-slot {
+  display: inline-flex;
+  width: 2ch;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.interactive-hover {
+  transform-origin: center;
+}
+
+.music-player-dock {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  min-width: 42px;
+  align-items: center;
+  gap: 9px;
+}
+
+.music-player {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(232, 210, 181, 0.9);
+  border-radius: 9999px;
+  background: #642d3d;
+  color: #e8d2b5;
+  box-shadow: 0 4px 18px rgba(20, 4, 9, 0.28);
+  cursor: pointer;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+  touch-action: manipulation;
+}
+
+.music-player__icon--play {
+  margin-left: 2px;
+}
+
+.music-player-prompt {
+  max-width: calc(100vw - 120px);
+  padding: 8px 12px;
+  border: 1px solid rgba(232, 210, 181, 0.78);
+  border-radius: 9999px;
+  background: rgba(100, 45, 61, 0.96);
+  color: #f7efe4;
+  box-shadow: 0 4px 16px rgba(20, 4, 9, 0.2);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: music-player-prompt-in 350ms ease-out both;
+}
+
+.music-player:focus-visible {
+  outline: 2px solid #e8d2b5;
+  outline-offset: 3px;
+}
+
+.music-player-prompt:focus-visible {
+  outline: 2px solid #e8d2b5;
+  outline-offset: 3px;
+}
+
+.music-player--playing {
+  box-shadow:
+    0 0 0 3px rgba(232, 210, 181, 0.12),
+    0 0 22px rgba(232, 210, 181, 0.38),
+    0 4px 18px rgba(20, 4, 9, 0.28);
+  animation: music-player-glow 3s ease-in-out infinite;
+}
+
+.music-player--playing .music-player__icon {
+  animation: music-player-note 3s ease-in-out infinite;
+}
+
+@keyframes music-player-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(232, 210, 181, 0.1),
+      0 0 14px rgba(232, 210, 181, 0.24),
+      0 4px 18px rgba(20, 4, 9, 0.28);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(232, 210, 181, 0.14),
+      0 0 24px rgba(232, 210, 181, 0.42),
+      0 4px 18px rgba(20, 4, 9, 0.28);
+  }
+}
+
+@keyframes music-player-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes music-player-note {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-7deg);
+  }
+
+  75% {
+    transform: rotate(7deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-player:hover {
+    transform: scale(1.04);
+    background: #7b414b;
+  }
+
+  .music-player-prompt:hover {
+    background: #7b414b;
+  }
+}
+
+.music-player:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-player,
+  .music-player--playing,
+  .music-player--playing .music-player__icon,
+  .music-player-prompt {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .couple-person-card,
+  .countdown-card,
+  .venue-card,
+  .couple-photo img,
+  .interactive-hover {
+    transition:
+      transform 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      border-color 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      filter 350ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .couple-person-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(198, 164, 106, 0.9) !important;
+    box-shadow:
+      0 12px 40px rgba(198, 164, 106, 0.22),
+      0 2px 12px rgba(100, 45, 61, 0.12) !important;
+  }
+
+  .couple-photo:hover img {
+    transform: scale(1.025);
+  }
+
+  .countdown-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 26px 68px rgba(20, 4, 9, 0.42),
+      0 0 30px rgba(217, 175, 85, 0.24) !important;
+  }
+
+  .venue-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(198, 164, 106, 0.9) !important;
+    box-shadow:
+      0 20px 64px rgba(198, 164, 106, 0.22),
+      0 4px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .interactive-hover:hover {
+    transform: scale(1.03);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 26px rgba(198, 164, 106, 0.3) !important;
+  }
+}
+
+.opening-desktop-frame {
+  display: none;
+}
+
+.opening-corner-ornament {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #couple.couple-section {
+    background-image: url("/images/backgrounds/goldbg.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    padding-bottom: 32px;
+  }
+
+  #couple + .wedding-section-separator {
+    display: none !important;
+  }
+
+  #venue.venue-section {
+    padding: 20px 16px 20px !important;
+  }
+
+  .venue-heading h2 {
+    font-size: 3rem !important;
+  }
+
+  .venue-heading > p {
+    margin-bottom: 20px !important;
+  }
+
+  .venue-card-wrap {
+    width: 90%;
+    margin-inline: auto;
+  }
+
+  .venue-card {
+    padding: 22px 14px 18px !important;
+  }
+
+  .venue-icon {
+    margin-bottom: 10px !important;
+  }
+
+  .venue-icon-circle {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .venue-icon-circle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .venue-name {
+    margin-bottom: 8px !important;
+  }
+
+  .venue-address {
+    line-height: 1.55 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .venue-divider {
+    margin-bottom: 16px !important;
+  }
+
+  .venue-info-grid {
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .venue-info-card {
+    flex: 1 1 0% !important;
+    min-width: 0;
+    padding: 10px 7px !important;
+  }
+
+  .venue-info-card > p:first-child {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.2em !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  .venue-info-card > p:last-child {
+    font-size: 0.95rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .venue-map-button {
+    padding: 10px 24px !important;
+  }
+
+  .venue-closing {
+    margin: 24px auto 36px !important;
+    line-height: 1.85 !important;
+  }
+
+  .opening-screen {
+    background-image: url("/images/backgrounds/Burgundy-mobile.png") !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .opening-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+
+  .opening-date-capsule > div {
+    gap: clamp(8px, 2.5vw, 12px) !important;
+    padding-right: clamp(10px, 3vw, 16px) !important;
+    padding-left: clamp(10px, 3vw, 16px) !important;
+  }
+}
+
+@media (min-width: 48rem) {
+  .wedding-section-separator {
+    height: 28px;
+  }
+}
+
+@media (min-width: 769px) {
+  .opening-desktop-frame {
+    display: block;
+  }
+
+  .opening-corner-ornament {
+    display: block;
+  }
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .couple-person-card,
+  .countdown-card,
+  .venue-card,
+  .couple-photo img,
+  .interactive-hover {
+    transition: none !important;
+  }
+}
